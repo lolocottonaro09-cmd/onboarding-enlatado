@@ -1,0 +1,10 @@
+# Nunca subir videos pesados al repo (GitHub rechaza archivos > 100 MB)
+videos/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+
+# Node
+node_modules/

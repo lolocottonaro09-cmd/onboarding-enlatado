@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onboarding Meta Ads · Sellink Group</title>
+<meta name="description" content="Guía de configuración de Meta Ads y redes sociales — videos y manual paso a paso. Sellink Group.">
+<style>
+  :root{
+    --negro:#000000;
+    --blanco:#F8F8F8;
+    --naranja:#FC2D00;
+    --gris-tx:#555555;
+    --gris-linea:#e4e4e4;
+    --radio:10px;
+    --max:1080px;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    color:var(--negro);
+    background:var(--blanco);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; }
+  img{ max-width:100%; }
+
+  /* ---------- Wordmark ---------- */
+  .wordmark{ font-weight:700; letter-spacing:-0.4px; white-space:nowrap; }
+  .wordmark .group{ font-weight:400; }
+
+  /* ---------- Barra superior ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:#fff;
+    border-bottom:1px solid var(--gris-linea);
+  }
+  .topbar .inner{
+    max-width:var(--max); margin:0 auto;
+    padding:14px 22px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .topbar .wordmark{ font-size:20px; }
+  .topbar .tag{
+    font-size:10px; letter-spacing:2px; text-transform:uppercase;
+    font-weight:700; color:var(--naranja);
+  }
+
+  /* ---------- Contenedor ---------- */
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 22px; }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:64px 0 40px; }
+  .hero .kicker{
+    font-size:11px; letter-spacing:2.5px; text-transform:uppercase;
+    font-weight:700; color:var(--naranja); margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(34px,6vw,60px);
+    font-weight:700; line-height:1.02; letter-spacing:-1.5px;
+    max-width:14ch;
+  }
+  .hero h1 .accent{ color:var(--naranja); }
+  .hero p.lead{
+    font-size:clamp(15px,2.2vw,19px); color:var(--gris-tx);
+    max-width:56ch; margin-top:22px;
+  }
+
+  /* ---------- Callout datos ---------- */
+  .datos{
+    margin-top:34px;
+    background:var(--negro); color:var(--blanco);
+    border-radius:var(--radio);
+    padding:24px 26px;
+    display:flex; flex-wrap:wrap; gap:22px 48px; align-items:center;
+  }
+  .datos .lbl{
+    font-size:10px; letter-spacing:2px; text-transform:uppercase;
+    font-weight:700; color:var(--naranja); margin-bottom:6px;
+  }
+  .datos .item .v{ font-size:16px; font-weight:600; }
+  .datos .item .v.mono{ font-family:"Courier New",monospace; }
+  .datos .hint{ font-size:12.5px; color:#9a9a9a; flex-basis:100%; }
+
+  /* ---------- Títulos de sección ---------- */
+  .section{ padding:56px 0; }
+  .section-head{ margin-bottom:30px; }
+  .section-head .num{
+    font-size:12px; letter-spacing:2px; font-weight:700;
+    color:var(--naranja); text-transform:uppercase;
+  }
+  .section-head h2{
+    font-size:clamp(26px,4vw,38px); font-weight:700;
+    letter-spacing:-1px; margin-top:6px;
+  }
+  .section-head p{ color:var(--gris-tx); margin-top:8px; max-width:60ch; }
+
+  /* ---------- Videos (apilados, una sola columna) ---------- */
+  .videos{ display:flex; flex-direction:column; gap:42px; }
+  .vcard{ width:100%; max-width:820px; margin:0 auto; }
+  .vcard .frame{
+    position:relative; width:100%; aspect-ratio:16/9;
+    background:#000; border-radius:var(--radio); overflow:hidden;
+    border:1px solid var(--gris-linea);
+  }
+  .vcard .frame iframe,
+  .vcard .frame video{
+    position:absolute; inset:0; width:100%; height:100%; border:0;
+  }
+  /* Portada con miniatura de YouTube + botón de play */
+  .facade{
+    position:absolute; inset:0; width:100%; height:100%;
+    border:0; padding:0; margin:0; cursor:pointer; background:#000; display:block;
+  }
+  .facade img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    opacity:.92; transition:opacity .2s;
+  }
+  .facade:hover img{ opacity:1; }
+  .facade .playbtn{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:74px; height:52px; border-radius:14px; background:var(--naranja);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 20px rgba(0,0,0,.35); transition:transform .15s;
+  }
+  .facade:hover .playbtn{ transform:translate(-50%,-50%) scale(1.06); }
+  .facade .playbtn::after{
+    content:""; border-style:solid; border-width:11px 0 11px 18px;
+    border-color:transparent transparent transparent #fff; margin-left:4px;
+  }
+  .vcard .meta{ margin-top:16px; }
+  .vcard .step{
+    display:inline-block; font-size:10px; letter-spacing:1.5px;
+    text-transform:uppercase; font-weight:700; color:var(--naranja);
+  }
+  .vcard h3{ font-size:20px; font-weight:700; letter-spacing:-0.3px; margin:6px 0 4px; }
+  .vcard p{ font-size:14.5px; color:var(--gris-tx); }
+  .vcard .pending{
+    display:flex; align-items:center; justify-content:center;
+    height:100%; color:#888; font-size:14px; text-align:center; padding:20px;
+  }
+
+  /* ---------- Manual (acordeones) ---------- */
+  .manual{ background:#fff; }
+  .mod{
+    border:1px solid var(--gris-linea);
+    border-radius:var(--radio);
+    margin-bottom:14px; overflow:hidden; background:#fff;
+  }
+  .mod > summary{
+    list-style:none; cursor:pointer;
+    padding:20px 22px;
+    display:flex; align-items:center; gap:16px;
+  }
+  .mod > summary::-webkit-details-marker{ display:none; }
+  .mod .modnum{
+    flex-shrink:0; width:38px; height:38px; border-radius:8px;
+    background:var(--naranja); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:15px;
+  }
+  .mod .modtitle{ flex:1; }
+  .mod .modtitle b{ font-size:16.5px; font-weight:700; letter-spacing:-0.2px; }
+  .mod .modtitle span{ display:block; font-size:13px; color:var(--gris-tx); }
+  .mod .chev{ flex-shrink:0; color:#999; transition:transform .2s; font-size:18px; }
+  .mod[open] .chev{ transform:rotate(180deg); }
+  .mod .body{ padding:0 22px 22px 76px; }
+  @media(max-width:560px){ .mod .body{ padding:0 20px 20px 20px; } }
+  .mod .body p.intro{ color:var(--gris-tx); font-size:14px; margin-bottom:16px; }
+  .steps{ list-style:none; }
+  .steps li{
+    position:relative; padding-left:26px; margin-bottom:12px; font-size:14.5px;
+  }
+  .steps li::before{
+    content:"\2192"; position:absolute; left:0; top:0;
+    color:var(--naranja); font-weight:700;
+  }
+  .steps li b{ font-weight:700; }
+  .steps li .note{ display:block; color:var(--gris-tx); font-size:13px; margin-top:2px; }
+  .callout{
+    background:var(--blanco); border-left:3px solid var(--naranja);
+    padding:12px 16px; border-radius:6px; font-size:13.5px; margin-top:14px;
+  }
+  .callout b{ color:var(--naranja); }
+  .mono{ font-family:"Courier New",monospace; }
+
+  /* ---------- CTA ayuda ---------- */
+  .help{
+    background:var(--negro); color:var(--blanco);
+    border-radius:var(--radio); padding:44px 34px; text-align:center;
+    margin:20px 0 0;
+  }
+  .help h2{ font-size:clamp(24px,4vw,34px); font-weight:700; letter-spacing:-1px; }
+  .help h2 .accent{ color:var(--naranja); }
+  .help p{ color:#b5b5b5; margin:12px auto 24px; max-width:48ch; }
+  .btn{
+    display:inline-block; background:var(--naranja); color:#fff;
+    font-weight:700; font-size:15px; text-decoration:none;
+    padding:14px 30px; border-radius:8px;
+  }
+  .btn:hover{ opacity:.9; }
+
+  /* ---------- Footer ---------- */
+  footer{ text-align:center; padding:46px 22px 40px; }
+  footer .wordmark{ font-size:26px; }
+  footer .slogan{ color:var(--gris-tx); font-size:13px; margin-top:10px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== BARRA SUPERIOR ===================== -->
+<header class="topbar">
+  <div class="inner">
+    <div class="wordmark">Sellink<span class="group"> Group</span></div>
+    <div class="tag">Onboarding · Meta Ads</div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">Guía de configuración</div>
+    <h1>Configurá tu <span class="accent">Meta Ads</span> paso a paso</h1>
+    <p class="lead">
+      Todo lo que necesitás para que nuestro equipo pueda gestionar la publicidad
+      de tu marca en Facebook e Instagram. Mirá los videos tutoriales y seguí el
+      manual escrito. No hace falta que tengas experiencia: cada paso está explicado.
+    </p>
+
+    <div class="datos">
+      <div class="item">
+        <div class="lbl">Responsable de publicidad</div>
+        <div class="v">Hasan Ganum</div>
+      </div>
+      <div class="item">
+        <div class="lbl">Correo para dar acceso</div>
+        <div class="v mono">hasanganum2002@gmail.com</div>
+      </div>
+      <div class="hint">
+        Consejo: hacé cada paso desde una computadora (no desde el celular) para navegar mejor los menús.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VIDEOS ===================== -->
+<section class="section" id="videos">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="num">01 · Videos</div>
+      <h2>Tutoriales en video</h2>
+      <p>La forma más rápida de entenderlo. Mirá los videos en orden y frená cuando lo necesites.</p>
+    </div>
+    <div class="videos" id="videos-grid"><!-- se renderiza desde el config de abajo --></div>
+  </div>
+</section>
+
+<!-- ===================== MANUAL ===================== -->
+<section class="section manual" id="manual">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="num">02 · Manual</div>
+      <h2>Guía escrita paso a paso</h2>
+      <p>Está dividida en 6 módulos independientes. Si ya tenés alguno resuelto (por ejemplo, ya tenés Fan Page), salteá ese módulo y pasá al siguiente.</p>
+    </div>
+
+    <!-- MÓDULO 1 -->
+    <details class="mod">
+      <summary>
+        <span class="modnum">1</span>
+        <span class="modtitle"><b>Crear una Fan Page de Facebook</b><span>La página oficial de tu negocio (distinta a tu perfil personal).</span></span>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        <p class="intro">Necesitás un perfil personal de Facebook para crear la página. Tu info personal no se muestra al público.</p>
+        <ul class="steps">
+          <li><b>Ingresá a Facebook</b> con tu cuenta personal desde <span class="mono">www.facebook.com</span> (Chrome de preferencia).</li>
+          <li><b>Andá a "Páginas"</b> en el menú izquierdo (si no la ves, hacé clic en "Ver más").</li>
+          <li><b>"Crear nueva página"</b> y completá: nombre de la marca, categoría (rubro) y una descripción breve (máx. 255 caracteres).</li>
+          <li><b>Hacé clic en "Crear página".</b> Ya está creada.</li>
+          <li><b>Foto de perfil:</b> subí tu logo — 500 × 500 px (cuadrado).</li>
+          <li><b>Foto de portada:</b> 851 × 315 px (horizontal).</li>
+          <li><b>Información adicional:</b> teléfono/WhatsApp, correo, sitio web, dirección y horarios.</li>
+        </ul>
+        <div class="callout"><b>Consejo:</b> si tenés dudas con las fotos, nosotros te ayudamos a diseñarlas como parte del servicio.</div>
+      </div>
+    </details>
+
+    <!-- MÓDULO 2 -->
+    <details class="mod">
+      <summary>
+        <span class="modnum">2</span>
+        <span class="modtitle"><b>Dar acceso de administrador a la Fan Page</b><span>Para que podamos publicar y gestionar tu página. Vos seguís siendo el dueño.</span></span>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        <ul class="steps">
+          <li><b>Entrá a tu Fan Page</b> desde "Páginas" y seleccioná la de tu negocio.</li>
+          <li><b>Andá a "Configuración"</b> (Settings) de la página.</li>
+          <li><b>Buscá "Acceso a la página"</b> ("Roles de la página" / "Page Access").</li>
+          <li><b>"Agregar nuevo"</b> en la sección de personas con acceso.</li>
+          <li><b>Ingresá los datos de Hasan:</b> <span class="mono">Hasan Ganum</span> — <span class="mono">hasanganum2002@gmail.com</span></li>
+          <li><b>Rol "Control total" / "Administrador"</b> (Full Control / Admin).</li>
+          <li><b>Confirmá tu identidad</b> con tu contraseña.</li>
+          <li><b>Listo:</b> Hasan recibe la invitación y la acepta.</li>
+        </ul>
+        <div class="callout"><b>Importante:</b> este paso es fundamental para poder trabajar con tu página.</div>
+      </div>
+    </details>
+
+    <!-- MÓDULO 3 -->
+    <details class="mod">
+      <summary>
+        <span class="modnum">3</span>
+        <span class="modtitle"><b>Vincular Instagram con la Fan Page</b><span>Para hacer publicidad en Facebook e Instagram desde un solo lugar.</span></span>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        <p class="intro">Tu cuenta de Instagram debe ser profesional (empresa o creador). Si es personal, te explicamos cómo cambiarla.</p>
+        <ul class="steps">
+          <li><b>Desde Instagram</b>, andá a tu perfil y tocá "Editar perfil".</li>
+          <li><b>Buscá la opción de vinculación</b> ("Página", dentro de información comercial pública) y tocá "Conectar".</li>
+          <li><b>Seleccioná tu Fan Page</b> de Facebook y confirmá.</li>
+          <li><b>Confirmá la vinculación</b> siguiendo las instrucciones en pantalla.</li>
+        </ul>
+        <div class="callout"><b>Consejo:</b> también podés vincularla desde la compu en <span class="mono">business.facebook.com</span> › Configuración › Cuentas › Instagram › Agregar.</div>
+      </div>
+    </details>
+
+    <!-- MÓDULO 4 -->
+    <details class="mod">
+      <summary>
+        <span class="modnum">4</span>
+        <span class="modtitle"><b>Crear una Cuenta Publicitaria en Meta Ads</b><span>El lugar desde donde se crean y gestionan las campañas pagas.</span></span>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        <p class="intro">Si ya tenés Portfolio Comercial (Módulo 5), podés crearla desde ahí. Si no, se crea directo desde el Administrador de Anuncios.</p>
+        <ul class="steps">
+          <li><b>Ingresá al Administrador de Anuncios:</b> <span class="mono">adsmanager.facebook.com</span></li>
+          <li><b>Creá la cuenta:</b> nombre del negocio, zona horaria "Buenos Aires", moneda.</li>
+          <li><b>Aceptá los términos</b> de servicio de Meta Ads.</li>
+          <li><b>Configurá el método de pago:</b> tarjeta de crédito/débito, Mercado Pago o PayPal (podés hacerlo ahora o más adelante).</li>
+        </ul>
+        <div class="callout"><b>Consejo:</b> te recomendamos usar <b>Dólar (USD)</b> como moneda para ahorrar impuestos — si usás pesos, Meta cobra cotizando a dólar tarjeta.</div>
+      </div>
+    </details>
+
+    <!-- MÓDULO 5 -->
+    <details class="mod">
+      <summary>
+        <span class="modnum">5</span>
+        <span class="modtitle"><b>Crear un Portfolio Comercial (Business Manager)</b><span>El "centro de control" de todo lo que hacés en Meta como negocio.</span></span>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        <ul class="steps">
+          <li><b>Ingresá a</b> <span class="mono">business.facebook.com</span> con tu cuenta personal.</li>
+          <li><b>"Crear un portfolio comercial"</b> (Create a Business Portfolio).</li>
+          <li><b>Completá los datos:</b> nombre del negocio, tu nombre y un email del negocio.</li>
+          <li><b>Hacé clic en "Crear".</b></li>
+          <li><b>Agregá tu Fan Page:</b> Configuración del negocio › Cuentas › Páginas › Agregar.</li>
+          <li><b>Agregá tu Instagram:</b> Cuentas › Cuentas de Instagram › Agregar.</li>
+          <li><b>Activá la verificación en dos pasos:</b> Configuración › Seguridad. Es una capa extra de seguridad.</li>
+        </ul>
+        <div class="callout"><b>Importante:</b> tener el Portfolio Comercial es lo que nos permite gestionar tu publicidad de forma profesional y segura.</div>
+      </div>
+    </details>
+
+    <!-- MÓDULO 6 -->
+    <details class="mod">
+      <summary>
+        <span class="modnum">6</span>
+        <span class="modtitle"><b>Dar acceso al Portfolio Comercial a Sellink</b><span>El paso final y más importante. Podés revocar el acceso cuando quieras.</span></span>
+        <span class="chev">▾</span>
+      </summary>
+      <div class="body">
+        <ul class="steps">
+          <li><b>Ingresá a</b> <span class="mono">business.facebook.com/settings</span></li>
+          <li><b>Andá a "Personas"</b> (People) en el menú izquierdo.</li>
+          <li><b>"Agregar" / "Invitar personas".</b></li>
+          <li><b>Ingresá el correo de Hasan:</b> <span class="mono">hasanganum2002@gmail.com</span></li>
+          <li><b>Asigná "Acceso de administrador"</b> (recomendado) para que podamos trabajar sin limitaciones.</li>
+          <li><b>Asigná los activos:</b> seleccioná todas las páginas y cuentas publicitarias.</li>
+          <li><b>Enviá la invitación</b> ("Send Invitation").</li>
+          <li><b>Avisanos por WhatsApp</b> cuando la mandes, para aceptarla cuanto antes.</li>
+        </ul>
+        <div class="callout"><b>Si la invitación no llega:</b> pedile a nuestro equipo que revise el correo no deseado, o reenviala desde la misma sección de Personas.</div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ===================== AYUDA ===================== -->
+<section class="section" id="ayuda">
+  <div class="wrap">
+    <div class="help">
+      <h2>¿Necesitás <span class="accent">ayuda</span>?</h2>
+      <p>Si tenés alguna duda con estos pasos, escribinos por WhatsApp y te guiamos en tiempo real.</p>
+      <a class="btn" id="wa-btn" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wordmark">Sellink<span class="group"> Group</span></div>
+  <div class="slogan">Córdoba, Argentina · Creando la comunidad del futuro.</div>
+</footer>
+
+<!-- ============================================================= -->
+<!--  CONFIGURACIÓN — editá solo esta parte                        -->
+<!-- ============================================================= -->
+<script>
+  /* ----------------------------------------------------------------
+     1) VIDEOS
+     Para cada video, completá UNA de las dos opciones:
+
+       · youtubeId : el ID del video de YouTube (recomendado).
+         Ej: si el link es https://youtu.be/AbC123xyz  ->  youtubeId: "AbC123xyz"
+         Subilo a YouTube como "Oculto / No listado" y copiá el ID.
+
+       · archivo   : ruta al archivo .mp4 si lo servís vos mismo.
+         Ej: archivo: "videos/Parte 1.mp4"
+         (Dejá youtubeId en "" si usás esta opción.)
+
+     Si dejás las dos vacías, la tarjeta muestra "Video pendiente de carga".
+  ---------------------------------------------------------------- */
+  const VIDEOS = [
+    {
+      titulo: "Parte 1 — Fan Page y accesos",
+      descripcion: "Crear la página, darnos acceso de administrador y vincular Instagram.",
+      youtubeId: "ALGcWEktV4E",
+      archivo:   ""
+    },
+    {
+      titulo: "Parte 2 — Cuenta publicitaria",
+      descripcion: "Crear la cuenta de Meta Ads y configurar zona horaria, moneda y pago.",
+      youtubeId: "wMfmOXP3Dy0",
+      archivo:   ""
+    },
+    {
+      titulo: "Parte 3 — Portfolio Comercial",
+      descripcion: "Crear el Business Manager y darle acceso a nuestro equipo.",
+      youtubeId: "Tc3xUOE-zyQ",
+      archivo:   ""
+    }
+  ];
+
+  /* ----------------------------------------------------------------
+     2) WHATSAPP
+     Número en formato internacional, sin +, sin espacios ni guiones.
+     Argentina: 54 9 + código de área + número.
+     Ej: 3541376830 (Córdoba) ->  "5493541376830"
+  ---------------------------------------------------------------- */
+  const WHATSAPP = "5493512014811";   // 351 201 4811 (Córdoba) en formato internacional
+  const WHATSAPP_MSG = "Hola! Estoy configurando mi Meta Ads con la guía y tengo una consulta.";
+
+  /* ================= no hace falta tocar de acá para abajo ================= */
+  (function render(){
+    const grid = document.getElementById("videos-grid");
+
+    grid.innerHTML = VIDEOS.map((v, i) => {
+      let player;
+      if (v.youtubeId) {
+        // Portada: miniatura de YouTube + botón de play. El video se carga al hacer clic.
+        var thumb = "https://i.ytimg.com/vi/" + v.youtubeId + "/maxresdefault.jpg";
+        var fallback = "https://i.ytimg.com/vi/" + v.youtubeId + "/hqdefault.jpg";
+        player = '<button class="facade" data-id="' + v.youtubeId + '" aria-label="Reproducir ' + v.titulo + '">' +
+                   '<img src="' + thumb + '" alt="' + v.titulo + '" ' +
+                        'onerror="this.onerror=null;this.src=\'' + fallback + '\'">' +
+                   '<span class="playbtn"></span>' +
+                 '</button>';
+      } else if (v.archivo) {
+        player = '<video controls preload="metadata" src="' + v.archivo + '"></video>';
+      } else {
+        player = '<div class="pending">Video pendiente de carga</div>';
+      }
+      return '<article class="vcard">' +
+               '<div class="frame">' + player + '</div>' +
+               '<div class="meta">' +
+                 '<span class="step">Video ' + (i + 1) + '</span>' +
+                 '<h3>' + v.titulo + '</h3>' +
+                 '<p>' + v.descripcion + '</p>' +
+               '</div>' +
+             '</article>';
+    }).join("");
+
+    // Al hacer clic en la portada, se reemplaza por el reproductor de YouTube.
+    grid.addEventListener("click", function(e){
+      var f = e.target.closest(".facade");
+      if (!f) return;
+      var id = f.getAttribute("data-id");
+      var frame = f.closest(".frame");
+      frame.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id +
+        '?autoplay=1&rel=0" title="Video" ' +
+        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
+        'allowfullscreen></iframe>';
+    });
+
+    var wa = document.getElementById("wa-btn");
+    if (WHATSAPP) {
+      wa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(WHATSAPP_MSG);
+    }
+  })();
+</script>
+
+</body>
+</html>
